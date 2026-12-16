@@ -22,6 +22,8 @@ python -m uds_ota.demo
 
 See [docs/PORTFOLIO.md](docs/PORTFOLIO.md) for the project story, architecture, evidence, limitations, and interview talking points. Protocol scope and design decisions are in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
+한국어 포트폴리오 문서는 [docs/PORTFOLIO_KO.md](docs/PORTFOLIO_KO.md)에서 확인할 수 있습니다.
+
 ## Repository map
 
 ```text
