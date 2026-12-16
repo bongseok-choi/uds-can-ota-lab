@@ -67,15 +67,17 @@ class UdsEcu:
             return self._negative(sid, 0x24)
 
     def _security(self, p: bytes) -> bytes:
-        if len(p) != 1: return self._negative(0x27, 0x13)
+        if not p: return self._negative(0x27, 0x13)
         sub = p[0]
         if sub == 1:
+            if len(p) != 1: return self._negative(0x27, 0x13)
             self.seed = 0x12345678  # deterministic fixture only
             self.unlocked = False
             return bytes((0x67, 1)) + self.seed.to_bytes(4, "big")
         if sub == 2:
             if self.seed is None: return self._negative(0x27, 0x24)
-            return self.security_unlock(p[1:]) if len(p) == 5 else self._negative(0x27, 0x13)
+            if len(p) != 5: return self._negative(0x27, 0x13)
+            return self.security_unlock(p[1:])
         return self._negative(0x27, 0x12)
 
     def security_key(self, seed: int) -> bytes:
