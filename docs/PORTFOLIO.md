@@ -32,7 +32,7 @@ Dual-slot flash model ── staging buffer → verify → atomic active-slot sw
 
 ## Verification evidence
 
-The repository includes seven unit tests and a runnable end-to-end demo. The test suite should be run with `python -m unittest discover -s tests -v`; the demo is run with `python -m uds_ota.demo`. This workspace did not expose a runnable Python interpreter during authoring, so no local pass count is claimed. A GitHub Actions workflow runs the suite on pushes and pull requests; its result should be reported only after the workflow completes.
+GitHub Actions run #2 completed successfully on 2026-12-16 (commit `6acd9b12f7ed96a1c36fbb99649361b7395ea7b6`): all seven unit tests passed and the end-to-end demo printed `UDS CAN OTA demo: PASS`. The demo transferred a 173-byte image, verified SHA-256, and switched the active slot from 0 to 1. Reproduce with `python -m unittest discover -s tests -v` and `python -m uds_ota.demo`. The first CI run exposed a SecurityAccess key-subfunction parsing bug; it was fixed and the follow-up run passed.
 
 ## Limitations and next steps
 
